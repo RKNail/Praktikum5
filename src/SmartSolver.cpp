@@ -8,12 +8,11 @@ void SmartSolver::step() {
     const long long y_beg = Ly / m1, y_end = (Ry + m1 - 1) / m1;
     const long long x1 = (Lx + n1 - 1) / n1, x2 = Rx / n1;
     const long long y1 = (Ly + m1 - 1) / m1, y2 = Ry / m1;
-    ops += 12;
-    ull sum = pref.get(x1, x2, y1, y2) * n1 * m1;
-    sum += (x_beg == x1 ? 0 : pref.get(x_beg, x_beg + 1, y1, y2) * m1 * std::max(0ll, std::min(Rx * 1ll, n1 * (x_beg + 1ll)) - std::max(Lx * 1ll, n1 * 1ll * x_beg)));
-    sum += (x_end == x2 ? 0 : pref.get(x_end - 1, x_end, y1, y2) * m1 * std::max(0ll, std::min(Rx * 1ll, n1 * x_end * 1ll) - std::max(Lx * 1ll, n1 * (x_end - 1ll))));
-    sum += (y_beg == y1 ? 0 : pref.get(x1, x2, y_beg, y_beg + 1) * n1 * std::max(0ll, std::min(Ry * 1ll, m1 * (y_beg + 1ll)) - std::max(Ly * 1ll, m1 * 1ll * y_beg)));
-    sum += (y_end == y2 ? 0 : pref.get(x1, x2, y_end - 1, y_end) * n1 * std::max(0ll, std::min(Ry * 1ll, m1 * y_end * 1ll) - std::max(Ly * 1ll, m1 * 1ll * (y_end - 1ll))));
+    ull sum = get(x1, x2, y1, y2) * n1 * m1;
+    sum += (x_beg == x1 ? 0 : get(x_beg, x_beg + 1, y1, y2) * m1 * std::max(0ll, std::min(Rx * 1ll, n1 * (x_beg + 1ll)) - std::max(Lx * 1ll, n1 * 1ll * x_beg)));
+    sum += (x_end == x2 ? 0 : get(x_end - 1, x_end, y1, y2) * m1 * std::max(0ll, std::min(Rx * 1ll, n1 * x_end * 1ll) - std::max(Lx * 1ll, n1 * (x_end - 1ll))));
+    sum += (y_beg == y1 ? 0 : get(x1, x2, y_beg, y_beg + 1) * n1 * std::max(0ll, std::min(Ry * 1ll, m1 * (y_beg + 1ll)) - std::max(Ly * 1ll, m1 * 1ll * y_beg)));
+    sum += (y_end == y2 ? 0 : get(x1, x2, y_end - 1, y_end) * n1 * std::max(0ll, std::min(Ry * 1ll, m1 * y_end * 1ll) - std::max(Ly * 1ll, m1 * 1ll * (y_end - 1ll))));
     ops += 5;
 
     for (auto& x : {x_beg, x_end - 1}) {

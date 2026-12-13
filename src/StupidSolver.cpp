@@ -9,7 +9,6 @@ void StupidSolver::step() {
     const long long y_beg = Ly / m1, y_end = (Ry + m1 - 1) / m1;
     const long long x1 = (Lx + n1 - 1) / n1, x2 = Rx / n1;
     const long long y1 = (Ly + m1 - 1) / m1, y2 = Ry / m1;
-    ops += 12;
     unsigned long long sum = 0;
     for (long long i = x_beg; i < x_end; ++i) {
         for (long long j = y_beg; j < y_end; ++j) {

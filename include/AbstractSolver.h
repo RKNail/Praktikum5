@@ -5,6 +5,7 @@
 #ifndef PRAKTIKUM5_ABSTRACTSOLVER_H
 #define PRAKTIKUM5_ABSTRACTSOLVER_H
 #include <vector>
+#include <chrono>
 class AbstractSolver {
 protected:
     unsigned long long ops = 0;
@@ -27,7 +28,7 @@ public:
     [[nodiscard]] std::vector<std::vector<unsigned char>> getRes() const {
         return res;
     }
-    void solve() {
+    virtual void solve() {
         for (xstep = 0; xstep < n1; ++xstep) {
             for (ystep = 0; ystep < m1; ++ystep) {
                 step();

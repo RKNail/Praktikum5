@@ -37,6 +37,7 @@ public:
             for (int j = 1; j < m; ++j) {
                 grid_sum += pic[i - 1][j - 1];
                 pref[i * m + j] = pref[(i - 1) * m + j] + grid_sum;
+                ops += 2;
             }
         }
 

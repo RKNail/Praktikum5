@@ -2,34 +2,60 @@
 
 
 void SmartSolver::step() {
-    const long long Lx = n0 * 1ll * xstep, Rx = n0 * 1ll  * (xstep + 1);
-    const long long Ly = 1ll * m0 * ystep, Ry = 1ll * m0 * (ystep + 1);
-    const long long x_beg = Lx / n1, x_end = (Rx + n1 - 1) / n1;
-    const long long y_beg = Ly / m1, y_end = (Ry + m1 - 1) / m1;
-    const long long x1 = (Lx + n1 - 1) / n1, x2 = Rx / n1;
-    const long long y1 = (Ly + m1 - 1) / m1, y2 = Ry / m1;
-    ops += 12;
-    ull sum = pref.get(x1, x2, y1, y2) * n1 * m1;
-    sum += (x_beg == x1 ? 0 : pref.get(x_beg, x_beg + 1, y1, y2) * m1 * std::max(0ll, std::min(Rx * 1ll, n1 * (x_beg + 1ll)) - std::max(Lx * 1ll, n1 * 1ll * x_beg)));
-    sum += (x_end == x2 ? 0 : pref.get(x_end - 1, x_end, y1, y2) * m1 * std::max(0ll, std::min(Rx * 1ll, n1 * x_end * 1ll) - std::max(Lx * 1ll, n1 * (x_end - 1ll))));
-    sum += (y_beg == y1 ? 0 : pref.get(x1, x2, y_beg, y_beg + 1) * n1 * std::max(0ll, std::min(Ry * 1ll, m1 * (y_beg + 1ll)) - std::max(Ly * 1ll, m1 * 1ll * y_beg)));
-    sum += (y_end == y2 ? 0 : pref.get(x1, x2, y_end - 1, y_end) * n1 * std::max(0ll, std::min(Ry * 1ll, m1 * y_end * 1ll) - std::max(Ly * 1ll, m1 * 1ll * (y_end - 1ll))));
-    ops += 5;
+    const borders xb = x_bounds[xstep];
+    const borders yb = y_bounds[ystep];
 
-    for (auto& x : {x_beg, x_end - 1}) {
-        if (x == x_end - 1 && x_beg == x_end - 1) continue;
+    ull sum = get(
+        xb.inner_beg, xb.inner_end,
+        yb.inner_beg, yb.inner_end
+    ) * n1 * m1;
 
-        for (auto& y : {y_beg, y_end - 1}) {
-            if (y == y_end - 1 && y_beg == y_end - 1) continue;
+    // Верхняя и нижняя полосы.
+    for (long long x = xb.beg; x < xb.end; ++x) {
+        const long long wx =
+            (x == xb.beg) ? xb.left_weight :
+            (x == xb.end - 1) ? xb.right_weight : n1;
 
-            if ((x >= x1 && x < x2) || (y >= y1 && y < y2)) continue;
+        for (long long y = yb.beg; y < yb.inner_beg; ++y) {
+            const long long hy =
+                (y == yb.beg) ? yb.left_weight : m1;
 
-            const ull wx = std::max(0ll, std::min(Rx * 1ll, n1 * (x + 1ll)) - std::max(Lx * 1ll, n1 * x * 1ll));
-            const ull hy = std::max(0ll, std::min(Ry * 1ll, m1 * (y + 1ll)) - std::max(Ly * 1ll, m1 * y * 1ll));
-            sum += 1ll * pic[x][y] * wx * hy;
+            sum += pic[x][y] * wx * hy;
+            ++ops;
+        }
+
+        for (long long y = yb.inner_end; y < yb.end; ++y) {
+            const long long hy =
+                (y == yb.end - 1) ? yb.right_weight : m1;
+
+            sum += pic[x][y] * wx * hy;
             ++ops;
         }
     }
-    res[xstep][ystep] = 2 * sum >= 1ll * n0 * m0;
+
+    // Левая и правая полосы.
+    for (long long y = yb.inner_beg; y < yb.inner_end; ++y) {
+        const long long hy =
+            (y == yb.beg) ? yb.left_weight :
+            (y == yb.end - 1) ? yb.right_weight : m1;
+
+        for (long long x = xb.beg; x < xb.inner_beg; ++x) {
+            const long long wx =
+                (x == xb.beg) ? xb.left_weight : n1;
+
+            sum += pic[x][y] * wx * hy;
+            ++ops;
+        }
+
+        for (long long x = xb.inner_end; x < xb.end; ++x) {
+            const long long wx =
+                (x == xb.end - 1) ? xb.right_weight : n1;
+
+            sum += pic[x][y] * wx * hy;
+            ++ops;
+        }
+    }
+
+    res[xstep][ystep] = (2 * sum >= 1ll * n0 * m0);
     ++ops;
 }

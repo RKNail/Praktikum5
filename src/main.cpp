@@ -18,6 +18,8 @@ int main() {
             pic[i][j] = pxs(gen);
         }
     }
+    // ull n0 = 2, m0 = 2, n1 = 3, m1 = 3;
+    // vector<vector<unsigned char>> pic = {{1, 1}, {1, 1}};
     SmartSolver solve1(n0, m0, n1, m1, pic);
     StupidSolver solve2(n0, m0, n1, m1, pic);
     // for (auto& line : pic) {
@@ -34,7 +36,7 @@ int main() {
     chrono::steady_clock::time_point t3 = chrono::steady_clock::now();
     vector<vector<unsigned char>> res1 = solve1.getRes();
     vector<vector<unsigned char>> res2 = solve1.getRes();
-    // int n = res1.size(), m = res1[0].size();
+    int n = res1.size(), m = res1[0].size();
     // for (int i = 0; i < n; ++i) {
     //     for (int j = 0; j < m; ++j) {
     //         cout << res1[i][j];
@@ -49,6 +51,13 @@ int main() {
     //     cout << endl;
     // }
 
+
+    // for (int i = 0; i < n1; ++i) {
+    //     for (int j = 0; j < m1; ++j) {
+    //         cout << (char)('0' + res1[i][j]);
+    //     }
+    //     cout << endl;
+    // }
     auto check = [&]() -> bool {
         for (int i = 0; i < n1; ++i) {
             for (int j = 0; j < m1; ++j) {
@@ -58,8 +67,8 @@ int main() {
         return true;
     };
     bool ok = check();
-    unsigned long long ops1 = solve1.getOps();
-    unsigned long long ops2 = solve2.getOps();
+    long long ops1 = solve1.getOps();
+    long long ops2 = solve2.getOps();
     cout << (ok == true ? "Ok" : "Not OK") << endl;
     cout << n0 << "x" << m0 << " to " << n1 << "x" << m1 << endl;
     cout << "K = " << (1.0 * n0) / n1 * (1.0 * m0) / m1 << endl;
